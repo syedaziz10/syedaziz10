@@ -11,6 +11,20 @@ Most of my time goes into the unglamorous parts that decide whether a platform i
 - **Observability:** Prometheus · Grafana
 - **Systems:** Linux · Python · Bash
 
+The delivery pattern I use across projects:
+
+```mermaid
+flowchart LR
+    A[Commit] --> B[CI: Jenkins / GitLab]
+    B --> C[SonarQube gate]
+    C --> D[Image build + Trivy scan]
+    D -->|pass| E[Registry]
+    E --> F[ArgoCD GitOps sync]
+    F --> G[Kubernetes / OpenShift]
+    G --> H[Prometheus + Grafana]
+    D -->|fail| B
+```
+
 Selected work is pinned below. Working notes and reference patterns — workload resilience, OpenShift operations, pipeline security gates — are in [platform-engineering-notes](https://github.com/syedaziz10/platform-engineering-notes).
 
-AWS certified. LinkedIn is linked in the sidebar.
+AWS certified.
