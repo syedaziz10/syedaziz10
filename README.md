@@ -1,30 +1,19 @@
 ## Syed Aziz — Cloud & DevSecOps Engineer
 
-I work on cloud platforms and the delivery pipelines that run on them: multi-cloud infrastructure (AWS, Azure, GCP), Kubernetes and OpenShift operations, and CI/CD with security controls built in rather than bolted on.
+I am based in Riyadh and work on cloud platforms and the pipelines that deliver to them — mainly Kubernetes and OpenShift, with Terraform for infrastructure and security checks built into CI/CD rather than added at the end.
 
-Most of my time goes into the unglamorous parts that decide whether a platform is trustworthy — infrastructure as code that can be reviewed and rolled back, GitOps deployments that match what is actually running, image and code scanning that fails builds before vulnerable artifacts reach a cluster, and monitoring that tells you something is wrong before users do.
+Most of the work is unglamorous and that is the point: deployments that can be rolled back, resource limits and probes set before a workload reaches a shared cluster, image scans that actually block a release, and alerts that tell you what broke instead of just that something did.
 
 - **Platforms:** Kubernetes · OpenShift · Docker · Helm
-- **Cloud & IaC:** AWS · Azure · GCP · Terraform
-- **Delivery:** ArgoCD (GitOps) · Jenkins · GitLab CI · GitHub Actions
-- **Security:** SonarQube · Trivy · SAST and image scanning in pipeline
-- **Observability:** Prometheus · Grafana
-- **Systems:** Linux · Python · Bash
+- **Cloud and IaC:** AWS · Azure · GCP · Terraform
+- **Delivery and security:** ArgoCD · Jenkins · GitLab CI · GitHub Actions · SonarQube · Trivy
+- **Observability and systems:** Prometheus · Grafana · Linux · Python · Bash
 
-The delivery pattern I use across projects:
+The delivery flow I tend to use: commit → CI build and tests → SonarQube quality gate → image build and Trivy scan → registry → ArgoCD sync to Kubernetes/OpenShift → Prometheus and Grafana watching the result. A failed gate stops the release; it does not get waved through.
 
-```mermaid
-flowchart LR
-    A[Commit] --> B[CI: Jenkins / GitLab]
-    B --> C[SonarQube gate]
-    C --> D[Image build + Trivy scan]
-    D -->|pass| E[Registry]
-    E --> F[ArgoCD GitOps sync]
-    F --> G[Kubernetes / OpenShift]
-    G --> H[Prometheus + Grafana]
-    D -->|fail| B
-```
+### Selected work
 
-Selected work is pinned below. Working notes and reference patterns — workload resilience, OpenShift operations, pipeline security gates — are in [platform-engineering-notes](https://github.com/syedaziz10/platform-engineering-notes).
+- [platform-engineering-notes](https://github.com/syedaziz10/platform-engineering-notes) — reference patterns I keep for Kubernetes/OpenShift operations: workload resilience, resource and probe settings, OpenShift-specific differences, and where SonarQube and Trivy gates belong in a pipeline.
+- [tier2-helm-app](https://github.com/syedaziz10/tier2-helm-app) — an application and database deployed to Kubernetes with Helm, delivered through a Jenkins pipeline with Trivy image scanning and Prometheus alerting rules.
 
-AWS certified.
+AWS certified. The quickest way to reach me is [LinkedIn](https://www.linkedin.com/in/syedclouddevops).
